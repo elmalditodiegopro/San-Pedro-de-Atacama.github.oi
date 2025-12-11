@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Atacama Astro Tours — Wireframe</title>
+  <meta name="description" content="Tours astronómicos en San Pedro de Atacama — reserva fácil, guías expertos y noches inolvidables bajo la Vía Láctea.">
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#04050a;
+      --deep-blue:#071126; /* cielo profundo */
+      --panel:#0b1320;
+      --muted:#94a3b8;
+      --gold:#D4AF37;
+      --white:#F5F7FA;
+      --accent:#1f6feb;
+      --glass: rgba(255,255,255,0.03);
+      --card-radius:14px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;
+      background: linear-gradient(180deg,var(--deep-blue) 0%, var(--bg) 60%);
+      color:var(--white);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+      padding-bottom:80px;
+    }
+    a{color:inherit;text-decoration:none}
+    header{
+      position:sticky; top:0; z-index:60;
+      backdrop-filter: blur(6px);
+      background: linear-gradient(180deg, rgba(4,5,10,0.6), rgba(4,5,10,0.3));
+      border-bottom: 1px solid rgba(255,255,255,0.03);
+    }
+    .container{max-width:1100px;margin:0 auto;padding:18px}
+    .nav{
+      display:flex;align-items:center;justify-content:space-between;gap:16px;
+    }
+    .logo{display:flex;align-items:center;gap:10px;font-weight:700}
+    .logo .mark{
+      width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,var(--gold),#ffd27a);
+      display:flex;align-items:center;justify-content:center;color:var(--deep-blue);font-weight:800;font-family:Merriweather;
+      box-shadow:0 6px 20px rgba(0,0,0,0.6);
+    }
+    nav ul{list-style:none;display:flex;gap:18px;margin:0;padding:0;align-items:center}
+    .cta{background:linear-gradient(90deg,var(--gold),#ffd27a);color:var(--deep-blue);padding:10px 16px;border-radius:10px;font-weight:600;box-shadow:0 6px 18px rgba(0,0,0,0.5)}
+    /* Hero */
+    .hero{
+      min-height:72vh;
+      display:grid;
+      grid-template-columns:1fr 420px;
+      gap:28px;
+      align-items:center;
+      padding:40px 0;
+    }
+    .hero-left{padding:12px}
+    .hero h1{font-family:Merriweather, serif;font-size:40px;margin:0 0 12px;letter-spacing:0.6px}
+    .hero p{color:var(--muted);margin:0 0 20px;max-width:56ch}
+    .reservation-card{
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:14px;padding:18px;box-shadow:0 10px 30px rgba(2,6,23,0.6);backdrop-filter: blur(6px);
+      border:1px solid rgba(255,255,255,0.03);
+    }
+    label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+    input[type="date"], input[type="number"], select{width:100%;padding:10px;border-radius:8px;background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--white)}
+    .row{display:flex;gap:10px}
+    .row .col{flex:1}
+    .book-btn{margin-top:12px;background:var(--gold);color:var(--deep-blue);border:0;padding:12px 14px;border-radius:10px;font-weight:700;width:100%}
+    /* Tours grid */
+    .tours{padding:30px 0}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .card{background:var(--panel);padding:16px;border-radius:12px;border:1px solid rgba(255,255,255,0.03)}
+    .card h3{margin:8px 0 6px;font-family:Merriweather}
+    .price{font-weight:700;color:var(--gold)}
+    .tags{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+    .tag{background:var(--glass);padding:6px 8px;border-radius:8px;font-size:13px;color:var(--muted)}
+    /* Testimonials */
+    .testimonials{padding:30px 0}
+    .carousel{display:flex;gap:12px;overflow:hidden;position:relative}
+    .review{min-width:100%;padding:20px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:12px}
+    .stars{color:var(--gold);font-weight:700}
+    /* Gallery */
+    .gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+    .gallery img{width:100%;height:160px;object-fit:cover;border-radius:8px;border:1px solid rgba(255,255,255,0.04)}
+    /* About/FAQ */
+    .about{padding:30px 0;background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);border-top:1px solid rgba(255,255,255,0.02)}
+    .faq{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .faq-item{background:transparent;border-radius:10px;padding:12px;border:1px solid rgba(255,255,255,0.03)}
+    /* Footer */
+    footer{padding:30px 0;margin-top:40px;border-top:1px solid rgba(255,255,255,0.03)}
+    .socials{display:flex;gap:10px;align-items:center}
+    .newsletter input{padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:var(--white)}
+    /* Responsive */
+    @media (max-width:1020px){
+      .hero{grid-template-columns:1fr 340px}
+      .grid{grid-template-columns:repeat(2,1fr)}
+      .gallery{grid-template-columns:repeat(3,1fr)}
+    }
+    @media (max-width:760px){
+      .hero{grid-template-columns:1fr;min-height:62vh;padding-bottom:10px}
+      nav ul{display:none}
+      .grid{grid-template-columns:1fr}
+      .gallery{grid-template-columns:repeat(2,1fr)}
+      .container{padding:12px}
+    }
+    /* small utilities */
+    .muted{color:var(--muted)}
+    .map-embed{border-radius:10px;overflow:hidden;border:1px solid rgba(255,255,255,0.03);height:260px}
+    .pill{display:inline-block;padding:6px 9px;border-radius:999px;background:rgba(255,255,255,0.02);font-size:13px;color:var(--muted)}
+    /* modal */
+    .modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,0.6);z-index:999}
+    .modal.open{display:flex}
+    .modal .panel{background:var(--panel);padding:18px;border-radius:12px;width:420px;max-width:92%}
+    .small{font-size:13px;color:var(--muted)}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="nav">
+        <div class="logo" aria-label="Atacama Astro Tours">
+          <div class="mark">AA</div>
+          <div>
+            <div style="font-size:14px;color:var(--muted)">Tours &amp; Reserva</div>
+            <div style="font-size:16px">Atacama Astro Tours</div>
+          </div>
+        </div>
+        <nav aria-label="Main navigation">
+          <ul>
+            <li><a href="#tours">Tours</a></li>
+            <li><a href="#gallery">Galería</a></li>
+            <li><a href="#about">Nosotros</a></li>
+            <li><a href="#contact">Contacto</a></li>
+            <li><a class="cta" href="#book">Reservar Ahora</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HERO -->
+    <section class="hero" id="home">
+      <div class="hero-left">
+        <h1>DESCUBRE DONDE EL CIELO NO TIENE FIN</h1>
+        <p>Vive una noche bajo la Vía Láctea en San Pedro de Atacama con guías expertos y telescopios profesionales. Observaciones, relatos y fotografías en el desierto más seco del mundo.</p>
+        <div style="display:flex;gap:12px;align-items:center;margin-top:12px">
+          <div class="pill">San Pedro de Atacama</div>
+          <div class="pill">Observatorio móvil</div>
+          <div class="pill">Tours nocturnos</div>
+        </div>
+
+        <section style="margin-top:20px">
+          <h3 style="margin:0 0 8px;font-family:Merriweather">Nuestros Tours Destacados</h3>
+          <div class="grid" aria-label="Lista de tours (preview)">
+            <article class="card">
+              <div style="height:120px;background-image:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(0,0,0,0.1));border-radius:10px"></div>
+              <h3>Tour Vía Láctea — Noche Estelar</h3>
+              <div class="muted">Duración: 4 hrs</div>
+              <div class="price">Desde CLP 55.000</div>
+              <div class="tags">
+                <span class="tag">Telescopio profesional</span>
+                <span class="tag">Transporte incluido</span>
+                <span class="tag">Bebida caliente</span>
+              </div>
+              <div style="margin-top:10px">
+                <a href="#book" class="cta" style="display:inline-block;padding:8px 10px">Reservar</a>
+                <a style="margin-left:8px;color:var(--muted);font-size:13px" href="#tours">Ver más</a>
+              </div>
+            </article>
+
+            <article class="card">
+              <div style="height:120px;background-image:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(0,0,0,0.1));border-radius:10px"></div>
+              <h3>Tour Planetas &amp; Constelaciones</h3>
+              <div class="muted">Duración: 3 hrs</div>
+              <div class="price">Desde CLP 45.000</div>
+              <div class="tags">
+                <span class="tag">Telescopio GoTo</span>
+                <span class="tag">Guía astrónomo</span>
+              </div>
+            </article>
+
+            <article class="card">
+              <div style="height:120px;background-image:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(0,0,0,0.1));border-radius:10px"></div>
+              <h3>Fotografía Nocturna — Vía Láctea</h3>
+              <div class="muted">Duración: 5 hrs</div>
+              <div class="price">Desde CLP 75.000</div>
+              <div class="tags">
+                <span class="tag">Asesoría fotográfica</span>
+                <span class="tag">Equipo de apoyo</span>
+              </div>
+            </article>
+
+          </div>
+        </section>
+
+      </div>
+
+      <!-- Reservation quick form -->
+      <aside id="book" class="reservation-card" aria-labelledby="book-title">
+        <h3 id="book-title" style="margin:0 0 10px;font-family:Merriweather">Reserva Rápida</h3>
+        <form id="booking-form" onsubmit="return false;">
+          <label for="tour">Seleccione Tour</label>
+          <select id="tour" required>
+            <option value="via-lactea">Vía Láctea — Noche Estelar</option>
+            <option value="planetas">Planetas &amp; Constelaciones</option>
+            <option value="foto">Fotografía Nocturna</option>
+          </select>
+
+          <label for="date">Fecha preferida</label>
+          <input id="date" type="date" required />
+
+          <div class="row" style="margin-top:10px">
+            <div class="col">
+              <label for="people">Personas</label>
+              <input id="people" type="number" min="1" max="12" value="2" />
+            </div>
+            <div class="col">
+              <label for="lang">Idioma</label>
+              <select id="lang"><option>Español</option><option>Inglés</option></select>
+            </div>
+          </div>
+
+          <div style="margin-top:12px">
+            <div class="small muted" id="availability-info">Seleccione una fecha para ver disponibilidad.</div>
+          </div>
+
+          <button id="book-now" class="book-btn" style="margin-top:10px">Reservar Ahora</button>
+          <div style="margin-top:8px" class="small muted">Pago seguro. Cancelación hasta 48 hrs antes.</div>
+        </form>
+      </aside>
+    </section>
+
+    <!-- Tours full section -->
+    <section id="tours" class="tours">
+      <h2 style="font-family:Merriweather">Nuestros Tours</h2>
+      <p class="muted" style="margin-top:6px">Elige la experiencia que prefieras. Cada tour incluye traslado desde San Pedro de Atacama y bebidas calientes.</p>
+
+      <div class="grid" style="margin-top:18px">
+        <!-- Repeat sample cards; in production each would link to its own product page -->
+        <article class="card">
+          <div style="height:160px;border-radius:10px;overflow:hidden;background-image:url('https://images.unsplash.com/photo-1548013146-72479768bada?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder');background-size:cover;background-position:center"></div>
+          <h3>Tour Vía Láctea — Noche Estelar</h3>
+          <div class="muted">Pick-up: 20:00 — Regreso: 00:30</div>
+          <div class="price">CLP 55.000 por persona</div>
+          <div class="tags"><span class="tag">Telescopio profesional</span><span class="tag">Transporte</span><span class="tag">Fotografía</span></div>
+          <div style="margin-top:10px">
+            <a class="cta" href="#book">Reservar</a>
+            <a style="margin-left:8px;color:var(--muted)" href="#tours">Ficha</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div style="height:160px;border-radius:10px;overflow:hidden;background-image:url('https://images.unsplash.com/photo-1519681393784-d120267933ba?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder');background-size:cover;background-position:center"></div>
+          <h3>Tour Planetas &amp; Constelaciones</h3>
+          <div class="muted">Pick-up: 21:00 — Regreso: 00:00</div>
+          <div class="price">CLP 45.000 por persona</div>
+          <div class="tags"><span class="tag">Guía astrónomo</span><span class="tag">Observación</span></div>
+        </article>
+
+        <article class="card">
+          <div style="height:160px;border-radius:10px;overflow:hidden;background-image:url('https://images.unsplash.com/photo-1533587851505-d119e13fa0d7?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder');background-size:cover;background-position:center"></div>
+          <h3>Fotografía Nocturna</h3>
+          <div class="muted">Pick-up: 19:30 — Regreso: 01:00</div>
+          <div class="price">CLP 75.000 por persona</div>
+          <div class="tags"><span class="tag">Soporte fotográfico</span><span class="tag">Equipo</span></div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- Why choose us + testimonials -->
+    <section class="testimonials" aria-label="Ventajas y testimonios">
+      <div style="display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap">
+        <div style="flex:1;min-width:280px">
+          <h2 style="font-family:Merriweather">¿Por qué elegirnos?</h2>
+          <ul style="margin-top:10px;color:var(--muted);line-height:1.8">
+            <li><strong>Guías expertos:</strong> Astrónomos locales y divulgadores.</li>
+            <li><strong>Equipo de primer nivel:</strong> Telescopios Dobson y GoTo, cámaras dedicadas.</li>
+            <li><strong>Calidad de cielo:</strong> Ubicación en el altiplano con baja humedad y mínima contaminación lumínica.</li>
+            <li><strong>Seguridad y confort:</strong> Transporte, mantas y bebidas calientes incluidas.</li>
+          </ul>
+          <div style="margin-top:12px">
+            <a class="cta" href="#tours">Ver Tours</a>
+          </div>
+        </div>
+
+        <div style="flex:1;min-width:320px">
+          <h3>Reseñas</h3>
+          <div class="carousel" id="carousel">
+            <div class="review">
+              <div class="stars">★★★★★</div>
+              <p style="margin-top:8px">"Una experiencia mágica. Ver la Vía Láctea así fue inolvidable. Guía muy conocedor." — Camila, Santiago</p>
+            </div>
+            <div class="review">
+              <div class="stars">★★★★★</div>
+              <p style="margin-top:8px">"Perfecto para fotógrafos. Nos ayudaron con las exposiciones y composición." — Mark, UK</p>
+            </div>
+            <div class="review">
+              <div class="stars">★★★★★</div>
+              <p style="margin-top:8px">"Transporte puntual y telescopios excelentes. Altamente recomendado." — Jorge, Antofagasta</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery -->
+    <section id="gallery" style="padding-top:18px">
+      <h2 style="font-family:Merriweather">Galería Estelar</h2>
+      <div class="gallery" style="margin-top:12px">
+        <img alt="Vía Láctea" src="https://images.unsplash.com/photo-1533587851505-d119e13fa0d7?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" />
+        <img alt="Telescopio" src="https://images.unsplash.com/photo-1519681393784-d120267933ba?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" />
+        <img alt="Equipo" src="https://images.unsplash.com/photo-1548013146-72479768bada?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" />
+        <img alt="Clientes" src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" />
+      </div>
+    </section>
+
+    <!-- About / FAQ -->
+    <section id="about" class="about">
+      <div style="display:flex;gap:18px;flex-wrap:wrap">
+        <div style="flex:1;min-width:260px">
+          <h2 style="font-family:Merriweather">Acerca de Nosotros</h2>
+          <p class="muted">Somos un equipo de guías y astrónomos basados en San Pedro de Atacama, apasionados por la astronomía y la divulgación. Ofrecemos tours nocturnos, fotografía y experiencias privadas desde 2016.</p>
+
+          <div style="margin-top:12px">
+            <h4 style="margin:0 0 8px">Punto de encuentro</h4>
+            <div class="map-embed" id="map">Mapa interactivo (placeholder)</div>
+            <p class="small muted" style="margin-top:8px">Dirección: Oficina central, calle Caracoles, San Pedro de Atacama.</p>
+          </div>
+        </div>
+
+        <div style="flex:1;min-width:260px">
+          <h3>Preguntas Frecuentes</h3>
+          <div class="faq" style="margin-top:12px">
+            <div class="faq-item">
+              <strong>¿Qué llevar?</strong>
+              <p class="small muted" style="margin-top:6px">Ropa abrigada, calzado cómodo, cámara si deseas fotografiar y tu pasaporte/ID.</p>
+            </div>
+            <div class="faq-item">
+              <strong>¿Se suspende por clima?</strong>
+              <p class="small muted" style="margin-top:6px">En caso de nubes intensas o lluvia la salida se reagenda o se devuelve el 100% según la política.</p>
+            </div>
+            <div class="faq-item">
+              <strong>Política de cancelación</strong>
+              <p class="small muted" style="margin-top:6px">Cancelación gratuita hasta 48 horas antes. Dentro de 48 hrs, 50% de reembolso.</p>
+            </div>
+            <div class="faq-item">
+              <strong>¿Hay transporte?</strong>
+              <p class="small muted" style="margin-top:6px">Sí, recogemos en la mayoría de alojamientos en San Pedro de Atacama.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Contact / Footer -->
+  <footer id="contact">
+    <div class="container">
+      <div style="display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap">
+        <div style="flex:1;min-width:220px">
+          <h3 style="margin:0 0 6px;font-family:Merriweather">Atacama Astro Tours</h3>
+          <div class="muted small">Caracoles 1000, San Pedro de Atacama · +56 9 1234 5678 · hola@atacamaastro.cl</div>
+          <div style="margin-top:10px" class="socials">
+            <a href="#" aria-label="Instagram">IG</a>
+            <a href="#" aria-label="Facebook">FB</a>
+            <a href="#" aria-label="YouTube">YT</a>
+          </div>
+        </div>
+
+        <div style="flex:1;min-width:260px">
+          <h4 style="margin:0 0 6px">Suscríbete</h4>
+          <p class="muted small">Recibe ofertas y noches especiales en luna nueva.</p>
+          <div style="display:flex;gap:8px">
+            <input placeholder="tu@email.com" />
+            <button class="cta">Suscribir</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal (simulated checkout) -->
+  <div id="modal" class="modal" role="dialog" aria-modal="true">
+    <div class="panel">
+      <h3 style="margin:0 0 8px">Confirmar Reserva</h3>
+      <div id="modal-body" class="small muted">Resumen</div>
+      <div style="display:flex;gap:8px;margin-top:12px">
+        <button onclick="closeModal()" class="book-btn" style="flex:1">Pagar ahora</button>
+        <button onclick="closeModal()" style="flex:1;border-radius:10px;background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--white)">Cancelar</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Simple deterministic "availability" logic for demo:
+    const dateInput = document.getElementById('date');
+    const info = document.getElementById('availability-info');
+    const bookNow = document.getElementById('book-now');
+    const carousel = document.getElementById('carousel');
+    let carouselIndex = 0;
+
+    function isPreferredNight(d){
+      // Demo logic: prefer dates near new moon simulated by day-of-month in a range
+      const day = d.getDate();
+      // days 1-3 and 28-31 considered "luna nueva" for the demo
+      return (day <= 3 || day >= 28);
+    }
+
+    function isLikelyClear(d){
+      // Simple pseudo-random deterministic based on date
+      const seed = d.getDate() + d.getMonth() + d.getFullYear();
+      return (seed % 3 !== 0); // 2/3 chance clear in demo
+    }
+
+    dateInput.addEventListener('change', (e)=>{
+      const v = e.target.value;
+      if(!v){ info.textContent = 'Seleccione una fecha para ver disponibilidad.'; return; }
+      const d = new Date(v + 'T00:00:00');
+      const preferred = isPreferredNight(d);
+      const clear = isLikelyClear(d);
+      let txt = '';
+      if(preferred && clear){
+        txt = 'Alta probabilidad de cielo claro — Noche preferente (luna nueva). ¡Reservar recomendable!';
+      } else if(preferred && !clear){
+        txt = 'Noche preferente pero condiciones meteorológicas pueden reducir visibilidad.';
+      } else if(!preferred && clear){
+        txt = 'Buena probabilidad de cielo claro. No es noche preferente (luna).';
+      } else {
+        txt = 'Condiciones probables de mala visibilidad. Considera otra fecha.';
+      }
+      info.textContent = txt;
+    });
+
+    bookNow.addEventListener('click', ()=>{
+      const tour = document.getElementById('tour').value;
+      const date = document.getElementById('date').value;
+      const ppl = document.getElementById('people').value;
+      if(!date){ alert('Por favor selecciona una fecha.'); return; }
+      document.getElementById('modal-body').innerHTML = '<div><strong>Tour:</strong> '+tour+'</div><div><strong>Fecha:</strong> '+date+'</div><div><strong>Personas:</strong> '+ppl+'</div><div style="margin-top:8px" class="small muted">Total estimado mostrado en la ficha del tour. Pago simulado en este prototipo.</div>';
+      document.getElementById('modal').classList.add('open');
+    });
+
+    function closeModal(){ document.getElementById('modal').classList.remove('open'); }
+
+    // Simple testimonials carousel
+    function rotateCarousel(){
+      carouselIndex = (carouselIndex + 1) % carousel.children.length;
+      carousel.style.transform = 'translateX(-' + (carouselIndex * 100) + '%)';
+      carousel.style.transition = 'transform 600ms';
+    }
+    setInterval(rotateCarousel, 4500);
+
+    // Map placeholder: in production replace with GoogleMaps/Leaflet embed
+    document.getElementById('map').innerHTML = '<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:var(--muted)">Mapa interactivo (reemplazar con Google Maps o Leaflet)</div>';
+
+    // Accessibility: keyboard close modal
+    document.addEventListener('keydown', (e)=>{ if(e.key === 'Escape') closeModal(); });
+  </script>
+</body>
+</html>
